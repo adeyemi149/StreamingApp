@@ -1,0 +1,77 @@
+<h1 class="text-3xl">{{appName()}}</h1>
+
+<div class="flex gap-2 mt-2">
+    <input 
+        class="input" 
+        placeholder="Enter prompt" 
+        [(ngModel)]="query"
+        (keyup.enter)="askQuestion()"
+        [disabled]="isLoading()"
+    />
+    <button 
+        class="btn btn-primary" 
+        (click)="askQuestion()"
+        [disabled]="isLoading() || !query().trim()"
+    >
+        Ask
+    </button>
+    <button 
+        class="btn btn-outline" 
+        (click)="cancel()"
+        [disabled]="!isLoading()"
+    >
+        Cancel
+    </button>
+</div>
+
+@if (error()) {
+    <div class="alert alert-error mt-4">
+        <span>{{ error() }}</span>
+    </div>
+}
+
+@if (status()) {
+    <p class="mt-4 text-sm text-gray-600">
+        <span class="font-semibold">Status:</span> {{ status() }}
+    </p>
+}
+
+@if (isLoading()) {
+    <div class="mt-4">
+        <span class="loading loading-spinner loading-sm"></span>
+        <span class="ml-2">Thinking...</span>
+    </div>
+}
+
+<div class="mt-6">
+    <p class="font-semibold mb-2">Result:</p>
+    @if (answer()) {
+        <div class="prose max-w-none p-4 bg-base-200 rounded-lg">
+            {{ answer() }}
+        </div>
+    } @else if (!isLoading()) {
+        <p class="text-gray-500 italic">Ask a question to get started.</p>
+    }
+</div>
+
+@if (sources().length > 0) {
+    <div class="mt-4">
+        <p class="font-semibold mb-2">References:</p>
+        <ul class="space-y-2">
+            @for (source of sources(); track source.url) {
+                <li class="flex items-start gap-2">
+                    <span class="text-primary">•</span>
+                    <div>
+                        <a 
+                            [href]="source.url" 
+                            target="_blank" 
+                            class="link link-primary"
+                        >
+                            {{ source.title || source.url }}
+                        </a>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+}
