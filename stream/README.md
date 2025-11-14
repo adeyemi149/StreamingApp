@@ -23,17 +23,3 @@ stream/
 └── README.md            # This file
 ```
 
-
-## 📝 TODO
-
-- [✅] Implement web scraping logic
-- [ ] Add embedding generation with OpenAI/Anthropic
-- [ ] Integrate vector database (Pinecone, Weaviate, etc.)
-- [ ] Implement LLM streaming with OpenAI/Anthropic
-- [ ] Add authentication and rate limiting
-- [ ] Add error handling and logging
-- [ ] Write tests
-
-## 📄 License
-
-ISC
